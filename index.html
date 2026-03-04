@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <!-- حماية صارمة لمنع التقريب (Zoom) ومنع التمرير في كل الهواتف -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>المنصة الطبية | عندما تلتقي التكنولوجيا بالصحة</title>
+    
+    <!-- خط 'تجوّل' الطبي الأنيق والمقروء -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. لوحة الألوان الطبية النقية (Medical Clinic Variables)
+           ========================================================================== */
+        :root {
+            /* الألوان الأساسية المريحة للعين */
+            --med-blue: #0277bd;         /* أزرق العيادات (ثقة، هدوء) */
+            --med-light-blue: #e1f5fe;   /* أزرق فاتح جداً (نقاء) */
+            --med-cyan: #00bcd4;         /* سماوي طبي (رعاية) */
+            --med-green: #2e7d32;        /* أخضر (مؤشرات حيوية سليمة) */
+            --med-white: #ffffff;        /* أبيض طبي نقي */
+            --med-gray-bg: #f5f9ff;      /* خلفية رمادية مزرقة خفيفة جداً */
+            
+            /* ألوان النصوص */
+            --text-main: #1c2833;        /* داكن مريح للقراءة */
+            --text-muted: #546e7a;       /* رمادي للملاحظات */
+            
+            /* إعدادات الحواف والظلال */
+            --radius-large: 16px;
+            --radius-small: 8px;
+            --shadow-soft: 0 8px 24px rgba(2, 119, 189, 0.08);
+            --border-light: 1px solid rgba(0, 188, 212, 0.2);
+            
+            /* سرعة الحركات */
+            --speed: 0.3s;
+        }
+
+        /* ==========================================================================
+           2. إعادة ضبط المتصفح والمنع الصارم للتمرير (Bulletproof No-Scroll)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none; /* منع تحديد النصوص */
+            -webkit-tap-highlight-color: transparent; /* إزالة الوميض عند اللمس في الهاتف */
+        }
+
+        html, body {
+            /* الحل الجذري للهواتف: تثبيت الشاشة لمنع أي تمرير أو سحب (Pull-to-refresh) */
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100%;
+            overflow: hidden !important;
+            touch-action: none; /* يمنع السحب نهائياً في الجوال */
+            
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--med-light-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ==========================================================================
+           3. الخلفية الطبية الهادئة (Medical Watermarks)
+           ========================================================================== */
+        .medical-background {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            background-image: radial-gradient(circle at 50% 50%, #ffffff 0%, #e1f5fe 100%);
+        }
+
+        /* أيقونات طبية شفافة تطفو بهدوء لتعطي طابع العيادة */
+        .med-icon-bg {
+            position: absolute;
+            fill: rgba(2, 119, 189, 0.03);
+            animation: float 20s infinite ease-in-out alternate;
+        }
+        .bg-cross { top: 10%; left: 10%; width: 15vw; max-width: 150px; }
+        .bg-steth { bottom: 15%; right: 5%; width: 20vw; max-width: 200px; animation-duration: 25s; }
+        .bg-heart { top: 40%; right: 10%; width: 12vw; max-width: 120px; animation-duration: 18s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(-5deg); }
+        }
+
+        /* ==========================================================================
+           4. الحاوية الرئيسية (شاشة العيادة - Flex Layout)
+           هنا يكمن السر: استخدام Flexbox لضغط العناصر بدلاً من إخفائها
+           ========================================================================== */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            background-color: var(--med-white);
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--med-white);
+            
+            /* إعدادات الـ Flexbox للحاوية لتنظيم العناصر الداخلية أوتوماتيكياً */
+            display: flex;
+            flex-direction: column;
+            
+            /* مقاسات افتراضية للكمبيوتر والآيباد */
+            width: 96vw;
+            height: 96vh;
+            border-radius: var(--radius-large);
+            padding: 1.5%;
+            gap: 1.5%; /* مسافة متساوية بين كل الأقسام */
+        }
+
+        /* ==========================================================================
+           5. قسم العنوان (Header) - 10% من الشاشة
+           ========================================================================== */
+        .header-section {
+            flex: 0 0 10%; /* يأخذ 10% فقط من الارتفاع ولا يتمدد */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 2px dashed var(--med-light-blue);
+        }
+
+        .main-title {
+            color: var(--med-blue);
+            font-size: clamp(1.1rem, 3.5vw, 2rem);
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* نبض قلب طبي بجانب العنوان */
+        .heartbeat-icon {
+            width: clamp(24px, 4vw, 35px);
+            height: clamp(24px, 4vw, 35px);
+            fill: #e53935;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .trainer-badge {
+            color: var(--text-muted);
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            font-weight: 700;
+            background: var(--med-gray-bg);
+            padding: 3px 15px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* ==========================================================================
+           6. قسم الوسائط (الصورة والفيديو) - القسم المرن الذي ينضغط
+           ========================================================================== */
+        .media-grid {
+            flex: 1 1 auto; /* يأخذ كل المساحة المتبقية بمرونة */
+            min-height: 0; /* السر الأعظم: يمنع هذا العنصر من الخروج عن الشاشة مهما كبر محتواه */
+            display: flex;
+            flex-direction: row;
+            gap: 1.5%;
+        }
+
+        .media-card {
+            flex: 1 1 50%; /* كل كارد يأخذ 50% من العرض */
+            min-height: 0; /* يمنع الكارد من الخروج عن إطاره */
+            background-color: var(--med-gray-bg);
+            border-radius: var(--radius-small);
+            border: var(--border-light);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            overflow: hidden; /* إخفاء أي شيء يخرج عن الحواف */
+        }
+
+        /* لافتات طبية فوق الصور */
+        .medical-label {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--med-cyan);
+            color: var(--med-white);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 8px rgba(0, 188, 212, 0.4);
+        }
+        .medical-label svg {
+            width: 14px; height: 14px; fill: white;
+        }
+
+        /* --- إعدادات الصورة والفيديو لتناسب الإطار دائماً --- */
+        .media-content {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* لا يقطع الصورة ولا يمغطها، بل يصغرها لتناسب الشاشة */
+            border-radius: 4px;
+        }
+
+        /* --- حاوية الفيديو ومشغل الفيديو الطبي --- */
+        .video-wrapper {
+            width: 100%;
+            height: 100%;
+            background: #111; /* خلفية داكنة للفيديو لزيادة التباين */
+            border-radius: 4px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            padding: 25px 10px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity var(--speed);
+            z-index: 10;
+        }
+        .video-wrapper:hover .video-controls,
+        .video-wrapper.active .video-controls {
+            opacity: 1;
+        }
+
+        /* شريط تقدم الفيديو */
+        .vid-progress-track {
+            width: 100%; height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px; cursor: pointer; position: relative;
+        }
+        .vid-progress-fill {
+            width: 0%; height: 100%;
+            background: var(--med-cyan);
+            border-radius: 3px; pointer-events: none;
+            box-shadow: 0 0 8px var(--med-cyan);
+        }
+
+        .vid-panel {
+            display: flex; justify-content: space-between; align-items: center; color: white;
+        }
+        .vid-play-btn {
+            background: none; border: none; color: white; cursor: pointer; outline: none;
+        }
+        .vid-play-btn svg {
+            width: 32px; height: 32px; fill: white; transition: transform 0.2s;
+        }
+        .vid-play-btn:active svg { transform: scale(0.9); }
+        .vid-time { font-family: monospace; font-size: 0.85rem; letter-spacing: 1px; }
+
+        /* ==========================================================================
+           7. قسم الصوت (Audio Dashboard) - 15% من الشاشة، ثابت ولا يختفي أبداً
+           ========================================================================== */
+        .audio-section {
+            flex: 0 0 15%; /* ارتفاع ثابت لا يقلبه المتصفح */
+            background: var(--med-gray-bg);
+            border-radius: var(--radius-small);
+            border: var(--border-light);
+            padding: 0 2%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .audio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--med-blue);
+            font-weight: 800;
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+        }
+
+        .audio-player-ui {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        /* زر تشغيل الصوت (تصميم طبي واضح) */
+        .audio-btn {
+            width: clamp(45px, 10vw, 55px);
+            height: clamp(45px, 10vw, 55px);
+            min-width: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--med-cyan), var(--med-blue));
+            border: 2px solid var(--med-white);
+            box-shadow: 0 4px 12px rgba(2, 119, 189, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform var(--speed);
+            flex-shrink: 0; /* يمنع الزر من الانضغاط */
+        }
+        .audio-btn:active { transform: scale(0.92); }
+        .audio-btn svg { width: 22px; height: 22px; fill: white; margin-left: 3px; }
+        .audio-btn.playing svg { margin-left: 0; } /* توسيط أيقونة الإيقاف */
+
+        /* منطقة شريط الصوت */
+        .audio-track-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        /* شريط التمرير الطبي المخصص */
+        .audio-slider {
+            -webkit-appearance: none; width: 100%; background: transparent; direction: ltr; margin: 0;
+        }
+        .audio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+            background: var(--med-blue); cursor: pointer; margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2); border: 2px solid white;
+        }
+        .audio-slider::-webkit-slider-runnable-track {
+            width: 100%; height: 5px; cursor: pointer; background: #cce5ff; border-radius: 3px;
+        }
+
+        .audio-time-labels {
+            display: flex; justify-content: space-between; font-family: monospace;
+            font-size: 0.8rem; color: var(--text-muted); font-weight: bold; direction: ltr;
+        }
+
+        /* ==========================================================================
+           8. التجاوب الهندسي الجذري للهواتف (Mobile Strict Layout)
+           هنا تم إصلاح المشكلة: ترتيب عمودي صارم وملء الشاشة 100%
+           ========================================================================== */
+        @media screen and (max-width: 768px) {
+            .app-container {
+                width: 100%; /* الشاشة كاملة */
+                height: 100%; /* الشاشة كاملة 100%، مستحيل يظهر سكرول */
+                border-radius: 0;
+                border: none;
+                padding: 3%; /* هوامش داخلية لحماية المحتوى */
+                gap: 2%;
+            }
+
+            .header-section {
+                flex: 0 0 10%; /* الترويسة تأخذ 10% من الشاشة */
+                border-bottom: 1px dashed var(--med-light-blue);
+            }
+
+            .media-grid {
+                /* في التلفون، نضع الصورة والفيديو فوق بعض لتكون واضحة */
+                flex-direction: column; 
+                flex: 1 1 auto; /* هذا القسم ينضغط أوتوماتيكياً ليتسع للي فوقه وتحته */
+                gap: 2%;
+            }
+
+            .media-card {
+                flex: 1 1 50%; /* 50% للصورة و 50% للفيديو من المساحة المتبقية */
+                border-radius: var(--radius-small);
+                padding: 4px; /* تقليل الحواف لإعطاء مساحة للصورة */
+            }
+
+            .audio-section {
+                flex: 0 0 14%; /* شريط الصوت يأخذ 14% ثابتة ومضمونة في أسفل الشاشة */
+                padding: 0 3%;
+                border-radius: var(--radius-small);
+                background: var(--med-gray-bg);
+            }
+
+            /* تصغير بعض الخطوط في الجوال */
+            .audio-header { font-size: 0.85rem; }
+            .medical-label { font-size: 0.7rem; padding: 3px 8px; }
+            .audio-time-labels { font-size: 0.75rem; }
+            
+            /* تكبير مساحة لمس شريط الفيديو في الجوال لسهولة الاستخدام */
+            .vid-progress-track { height: 8px; }
+            .vid-play-btn svg { width: 36px; height: 36px; }
+        }
+
+        /* للأجهزة الأفقية (Landscape Mobile) */
+        @media screen and (max-height: 500px) and (orientation: landscape) {
+            .app-container { padding: 1%; gap: 1%; }
+            .header-section { flex: 0 0 15%; }
+            .media-grid { flex-direction: row; }
+            .audio-section { flex: 0 0 20%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية العيادة (أيقونات طبية هادئة جداً) -->
+    <div class="medical-background">
+        <!-- صليب طبي -->
+        <svg class="med-icon-bg bg-cross" viewBox="0 0 24 24"><path d="M19 10h-5V5c0-1.1-.9-2-2-2s-2 .9-2 2v5H5c-1.1 0-2 .9-2 2s.9 2 2 2h5v5c0 1.1.9 2 2 2s2-.9 2-2v-5h5c1.1 0 2-.9 2-2s-.9-2-2-2z"/></svg>
+        <!-- سماعة طبيب -->
+        <svg class="med-icon-bg bg-steth" viewBox="0 0 24 24"><path d="M12 2c4.97 0 9 4.03 9 9v3c0 1.66-1.34 3-3 3h-1v-2h1c.55 0 1-.45 1-1v-3c0-3.86-3.14-7-7-7S5 7.14 5 11v5c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-3c0-1.1-.9-2-2-2H7v-2c0-2.76 2.24-5 5-5zM9 13v3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-3c0-.55.45-1 1-1h2c.55 0 1 .45 1 1zm4 9c-2.76 0-5-2.24-5-5h2c0 1.65 1.35 3 3 3s3-1.35 3-3h2c0 2.76-2.24 5-5 5z"/></svg>
+        <!-- قلب -->
+        <svg class="med-icon-bg bg-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+
+    <!-- الحاوية المرنة الرئيسية (تضمن عدم وجود Scroll أبداً) -->
+    <div class="app-container">
+        
+        <!-- 1. الترويسة (Header) -->
+        <header class="header-section">
+            <h1 class="main-title">
+                عندما تلتقي التكنولوجيا بالصحة 
+                <svg class="heartbeat-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </h1>
+            <h2 class="trainer-badge">إعداد المدربة: جولي علي 🩺</h2>
+        </header>
+
+        <!-- 2. قسم العرض (الصورة + الفيديو) -->
+        <!-- في الهاتف: ينقسمون لجزئين متساويين فوق بعض (50% / 50%) -->
+        <section class="media-grid">
+            
+            <!-- أ. صندوق صورة المدربة -->
+            <div class="media-card">
+                <div class="medical-label">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    الملف الشخصي
+                </div>
+                <img src="https://b.top4top.io/p_3715q09yf1.png" alt="المدربة جولي علي" class="media-content" draggable="false">
+            </div>
+
+            <!-- ب. صندوق الفيديو التوضيحي -->
+            <div class="media-card" style="padding: 0; background: #000; border: none;">
+                <div class="medical-label" style="background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);">
+                    <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    العرض المرئي
+                </div>
+                
+                <div class="video-wrapper" id="videoBox">
+                    <video id="vidSource" class="media-content" preload="metadata" playsinline>
+                        <source src="https://d.top4top.io/m_3715hs7of1.mp4" type="video/mp4">
+                    </video>
+                    
+                    <!-- أزرار تحكم الفيديو المخصصة -->
+                    <div class="video-controls">
+                        <div class="vid-progress-track" id="vTrack">
+                            <div class="vid-progress-fill" id="vFill"></div>
+                        </div>
+                        <div class="vid-panel">
+                            <button class="vid-play-btn" id="vBtn">
+                                <!-- أيقونة تشغيل -->
+                                <svg id="vIconPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <!-- أيقونة إيقاف -->
+                                <svg id="vIconPause" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <span class="vid-time">
+                                <span id="vTimeNow">00:00</span> / <span id="vTimeTotal">00:00</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 3. قسم الصوت (ثابت دائماً في الأسفل ولن يختفي) -->
+        <section class="audio-section">
+            <div class="audio-header">
+                <span>الملاحظات الصوتية 🎧</span>
+                <span style="color: var(--med-cyan); font-weight: bold; font-size: 0.8rem;">استمع الآن</span>
+            </div>
+            
+            <div class="audio-player-ui">
+                <!-- عنصر الصوت الأساسي (مخفي) -->
+                <audio id="audSource" preload="metadata">
+                    <source src="https://k.top4top.io/m_37150434c1.mp3" type="audio/mpeg">
+                </audio>
+
+                <!-- زر التشغيل للصوت -->
+                <button class="audio-btn" id="aBtn">
+                    <svg id="aIconPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="aIconPause" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+
+                <!-- شريط التمرير والتوقيت -->
+                <div class="audio-track-area">
+                    <input type="range" class="audio-slider" id="aSlider" value="0" min="0" step="1">
+                    <div class="audio-time-labels">
+                        <span id="aTimeNow">00:00</span>
+                        <span id="aTimeTotal">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==========================================================================
+         9. الجافاسكريبت (المشغلات المخصصة)
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- دالة تحويل الثواني لصيغة دقائق:ثواني ---
+            const formatTime = (seconds) => {
+                if (isNaN(seconds) || seconds === Infinity) return "00:00";
+                const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+                return `${m}:${s}`;
+            };
+
+            // ==========================================
+            // أ. نظام مشغل الصوت (Audio Player)
+            // ==========================================
+            const audio = document.getElementById('audSource');
+            const aBtn = document.getElementById('aBtn');
+            const aPlay = document.getElementById('aIconPlay');
+            const aPause = document.getElementById('aIconPause');
+            const aSlider = document.getElementById('aSlider');
+            const aNow = document.getElementById('aTimeNow');
+            const aTotal = document.getElementById('aTimeTotal');
+
+            // تحميل مدة الصوت وعرضها فوراً
+            const loadAudioMeta = () => {
+                aTotal.textContent = formatTime(audio.duration);
+                aSlider.max = Math.floor(audio.duration);
+            };
+            if (audio.readyState >= 1) loadAudioMeta();
+            else audio.addEventListener('loadedmetadata', loadAudioMeta);
+
+            // تشغيل وإيقاف الصوت
+            aBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    if (!video.paused) vBtn.click(); // أوقف الفيديو إذا كان يعمل
+                    audio.play();
+                    aPlay.style.display = 'none';
+                    aPause.style.display = 'block';
+                    aBtn.classList.add('playing');
+                } else {
+                    audio.pause();
+                    aPause.style.display = 'none';
+                    aPlay.style.display = 'block';
+                    aBtn.classList.remove('playing');
+                }
+            });
+
+            // تحديث الشريط أثناء التشغيل
+            audio.addEventListener('timeupdate', () => {
+                if (!audio.paused) {
+                    aSlider.value = Math.floor(audio.currentTime);
+                    aNow.textContent = formatTime(audio.currentTime);
+                }
+            });
+
+            // السحب على شريط الصوت
+            aSlider.addEventListener('input', () => {
+                audio.currentTime = aSlider.value;
+                aNow.textContent = formatTime(audio.currentTime);
+            });
+
+            // عند انتهاء الصوت
+            audio.addEventListener('ended', () => {
+                aPause.style.display = 'none';
+                aPlay.style.display = 'block';
+                aBtn.classList.remove('playing');
+                aSlider.value = 0;
+                aNow.textContent = "00:00";
+            });
+
+            // ==========================================
+            // ب. نظام مشغل الفيديو (Video Player)
+            // ==========================================
+            const video = document.getElementById('vidSource');
+            const vBox = document.getElementById('videoBox');
+            const vBtn = document.getElementById('vBtn');
+            const vPlay = document.getElementById('vIconPlay');
+            const vPause = document.getElementById('vIconPause');
+            const vTrack = document.getElementById('vTrack');
+            const vFill = document.getElementById('vFill');
+            const vNow = document.getElementById('vTimeNow');
+            const vTotal = document.getElementById('vTimeTotal');
+
+            // تحميل مدة الفيديو
+            const loadVideoMeta = () => {
+                vTotal.textContent = formatTime(video.duration);
+            };
+            if (video.readyState >= 1) loadVideoMeta();
+            else video.addEventListener('loadedmetadata', loadVideoMeta);
+
+            // تشغيل وإيقاف الفيديو
+            const toggleVideo = () => {
+                if (video.paused) {
+                    if (!audio.paused) aBtn.click(); // أوقف الصوت إذا كان يعمل
+                    video.play();
+                    vPlay.style.display = 'none';
+                    vPause.style.display = 'block';
+                    vBox.classList.add('active');
+                } else {
+                    video.pause();
+                    vPause.style.display = 'none';
+                    vPlay.style.display = 'block';
+                    vBox.classList.remove('active');
+                }
+            };
+
+            vBtn.addEventListener('click', toggleVideo);
+            video.addEventListener('click', toggleVideo); // ضغطة على الفيديو نفسه
+
+            // تحديث شريط الفيديو
+            video.addEventListener('timeupdate', () => {
+                const percent = (video.currentTime / video.duration) * 100;
+                vFill.style.width = `${percent}%`;
+                vNow.textContent = formatTime(video.currentTime);
+            });
+
+            // السحب على شريط الفيديو
+            vTrack.addEventListener('click', (e) => {
+                const rect = vTrack.getBoundingClientRect();
+                const clickPos = (e.clientX - rect.left) / rect.width;
+                video.currentTime = clickPos * video.duration;
+            });
+
+            // عند انتهاء الفيديو
+            video.addEventListener('ended', () => {
+                vPause.style.display = 'none';
+                vPlay.style.display = 'block';
+                vFill.style.width = '0%';
+                vBox.classList.remove('active');
+            });
+
+            // ==========================================
+            // ج. معالجة شاشة الهاتف (Viewport Fix)
+            // ==========================================
+            // هذه الدالة تضمن أن 100% من الطول هي المساحة المرئية فقط
+            // ولا تتأثر بشريط عناوين المتصفح (Chrome/Safari Bottom bar)
+            const preventScrollOnMobile = () => {
+                document.body.style.height = window.innerHeight + 'px';
+            };
+            
+            window.addEventListener('resize', preventScrollOnMobile);
+            window.addEventListener('orientationchange', preventScrollOnMobile);
+            preventScrollOnMobile(); // تشغيل فوري
+            
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
